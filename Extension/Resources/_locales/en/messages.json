@@ -1,0 +1,10 @@
+{
+  "name": { "message": "Banner Be Gone" },
+  "description": { "message": "Hides the banners and sheets that ask you to open a page in an app." },
+  "hide": { "message": "Hide app banners here" },
+  "none": { "message": "Nothing to hide on this page" },
+  "one": { "message": "1 hidden on this page" },
+  "many": { "message": "$COUNT$ hidden on this page", "placeholders": { "count": { "content": "$1" } } },
+  "off": { "message": "Off on this site" },
+  "away": { "message": "Open a web page, or choose Allow for this site, then look here again." }
+}

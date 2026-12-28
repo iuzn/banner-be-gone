@@ -1,0 +1,70 @@
+# XcodeGen spec. The .xcodeproj is generated and gitignored: run `xcodegen` in this folder.
+name: BannerBeGone
+options:
+  bundleIdPrefix: com.ibrahimuzun
+  # 26.2 is the first iOS where an app can read its Safari extension's state and open its settings page.
+  deploymentTarget: { iOS: "26.2" }
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 9WG2MXABX3
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+targets:
+  BannerBeGone:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - { target: BannerBeGoneExtension, embed: true }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Banner Be Gone
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, tr]
+        UILaunchScreen: { UIColorName: Ground }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts: [InstrumentSans.ttf]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ibrahimuzun.Banner-Be-Gone
+        PRODUCT_NAME: Banner Be Gone
+        PRODUCT_MODULE_NAME: BannerBeGone
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  BannerBeGoneExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - { path: Extension, excludes: ["Resources/**"] }
+      # Safari reads the manifest and scripts from the bundle root; the two folders stay folders.
+      - { path: Extension/Resources/manifest.json, buildPhase: resources }
+      - { path: Extension/Resources/blocker.js, buildPhase: resources }
+      - { path: Extension/Resources/blocker.css, buildPhase: resources }
+      - { path: Extension/Resources/popup.html, buildPhase: resources }
+      - { path: Extension/Resources/popup.css, buildPhase: resources }
+      - { path: Extension/Resources/popup.js, buildPhase: resources }
+      - { path: Extension/Resources/images, type: folder, buildPhase: resources }
+      - { path: Extension/Resources/_locales, type: folder, buildPhase: resources }
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Banner Be Gone
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ibrahimuzun.Banner-Be-Gone.Extension
+        PRODUCT_NAME: BannerBeGoneExtension
+        TARGETED_DEVICE_FAMILY: "1"

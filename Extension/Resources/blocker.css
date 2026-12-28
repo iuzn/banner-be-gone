@@ -1,0 +1,9 @@
+/* Banners made by well-known libraries, hidden before the page is first drawn. A site that is switched off carries
+   data-banner-be-gone="off" on <html>. Everything else is found by blocker.js. */
+html:not([data-banner-be-gone="off"]) :is(
+  #smartbanner, .smartbanner, .smart-banner, #smart-banner, .smart-app-banner, #smart-app-banner, smart-app-banner,
+  .smartbanner-container, .js_smartbanner, #branch-banner-iframe, #branch-banner, .branch-journeys-top, .branch-journeys-bottom,
+  [data-testid="app-banner"], [data-testid="smart-app-banner"], [data-testid="open-in-app-banner"]
+) { display: none !important; }
+html:not([data-banner-be-gone="off"]):is(.branch-banner-is-active, .smartbanner-show),
+html:not([data-banner-be-gone="off"]) body:is(.branch-banner-is-active, .branch-banner-no-scroll, .smartbanner-show) { margin-top: 0 !important; }

@@ -1,0 +1,69 @@
+import SafariServices
+import SwiftUI
+
+struct HomeView: View {
+    static let extensionID = "com.ibrahimuzun.Banner-Be-Gone.Extension"
+    static let site = URL(string: "https://ibrahimuzun.com/banner-be-gone")!
+
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.openURL) private var openURL
+    @State private var isOn = false
+    @State private var settingsFailed = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                PageView(clean: isOn)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(isOn ? "It is on." : "It is off.").font(.text(40, .semibold, .largeTitle)).tracking(-1).foregroundStyle(Color(.ink)).contentTransition(.opacity)
+                    Text(isOn ? "Pages open in Safari without banners that push an app." : "Two switches in Settings, and app banners leave your pages.")
+                        .font(.text(18)).foregroundStyle(Color(.quiet)).fixedSize(horizontal: false, vertical: true)
+                }.padding(.horizontal, 4).accessibilityElement(children: .combine)
+                if isOn { onCard } else { steps }
+                Card {
+                    Row(symbol: "hand.raised", name: "What you read stays with you", detail: "It works on your iPhone and sends nothing anywhere."); Hairline()
+                    Button { openURL(Self.site.appending(path: "privacy")) } label: { Row(symbol: "doc.text", name: "Privacy", detail: nil, leaves: true) }; Hairline()
+                    Button { openURL(Self.site.appending(path: "support")) } label: { Row(symbol: "questionmark.circle", name: "Support", detail: nil, leaves: true) }
+                }.buttonStyle(.plain)
+            }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 24)
+        }
+        .background(Color(.ground))
+        .safeAreaInset(edge: .bottom) { buttons }
+        .animation(.spring(duration: 0.45), value: isOn)
+        .task(id: phase) { if phase == .active { await read() } }
+        .alert("Settings did not open", isPresented: $settingsFailed) { Button("OK") {} } message: { Text("Open Settings, then Apps, Safari, Extensions, Banner Be Gone.") }
+    }
+
+    private var steps: some View {
+        Card {
+            Row(symbol: "1.circle", name: "Tap Open Safari settings", detail: "Or Settings, Apps, Safari, Extensions."); Hairline()
+            Row(symbol: "2.circle", name: "Turn on Allow Extension", detail: nil); Hairline()
+            Row(symbol: "3.circle", name: "Set All Websites to Allow", detail: nil)
+        }
+    }
+
+    private var onCard: some View {
+        Card {
+            Row(symbol: "globe", name: "Banners still there?", detail: "In Safari settings, set All Websites to Allow."); Hairline()
+            Row(symbol: "switch.2", name: "Want them on one site?", detail: "In Safari, tap the button beside the address, then Banner Be Gone, and switch it off there.")
+        }
+    }
+
+    private var buttons: some View {
+        VStack(spacing: 10) {
+            if isOn { WideButton(name: "Try it on a page", symbol: "safari", filled: true) { openURL(Self.site.appending(path: "try")) } }
+            WideButton(name: "Open Safari settings", symbol: "gearshape", filled: !isOn) { openSettings() }
+        }.padding(.horizontal, 20).padding(.bottom, 8)
+    }
+
+    /// Safari tells only whether the extension is switched on, not which sites it may work on.
+    private func read() async {
+        isOn = (try? await SFSafariExtensionManager.stateOfExtension(withIdentifier: Self.extensionID))?.isEnabled ?? false
+    }
+
+    private func openSettings() {
+        SFSafariSettings.openExtensionsSettings(forIdentifiers: [Self.extensionID]) { error in
+            if error != nil { settingsFailed = true }
+        }
+    }
+}
