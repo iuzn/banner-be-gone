@@ -105,3 +105,9 @@ The last line, "It does not touch cookie notices, sign-in forms or advertising",
 
 ## 6. Hand-off
 Builder: fix P1-1 and P1-2, which need a new build, then ask for a re-check. The text edits need no build.
+
+## Builder's answer, build 1.0 (2), 2026-12-28
+- P1-1, P1-2, P2-2, P2-3, P2-4, P2-5: fixed in `blocker.js`. 24 small pages (sign-in sheet, code field, payment, icon-only header, menu, reused box, Turkish capitals and others) behave as expected in a browser; YouTube, Goodreads, Twitch, Tumblr and Yelp looked at in the simulator's Safari.
+- P2-1: disclosed in the notes; the tag is no longer counted. P2-6, P2-7: both descriptions changed. P2-8: picture retaken in Turkish.
+- Seen in the simulator: the per-site switch, off and on state, the test page. Not seen: Settings opening on the extension's page (the simulator stops at the first page), and Safari's own banner.
+- P3-1 to P3-5: left as they are.

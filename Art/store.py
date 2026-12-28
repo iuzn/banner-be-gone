@@ -26,7 +26,7 @@ def page(ground, ink, title, y=170, size=132):
         d.text((W / 2, y), line, ink, f, anchor="ma"); y += round(size * 1.08)
     return p, y
 CREAM, RED, NIGHT, INK = "#F3EFE8", "#D8401F", "#201B17", "#201B17"
-def build(locale, t, on):
+def build(locale, t, on, popup):
     out = root / "build/store" / locale; out.mkdir(parents=True, exist_ok=True)
     p, y = page(RED, "#FFF8F0", t[0], 210, 168); small = type_(58)
     d = ImageDraw.Draw(p)
@@ -36,11 +36,11 @@ def build(locale, t, on):
         d = ImageDraw.Draw(p)
     d.multiline_text((W / 2, y + 300 + 1182 + 170), t[6], "#FFF8F0", type_(76, b"Medium"), anchor="ma", align="center", spacing=22)
     p.convert("RGB").save(out / "1.png")
-    for i, (n, title, g, k) in enumerate(((on, t[3], CREAM, INK), ("bar-off", t[4], NIGHT, "#F4EEE5"), ("popup", t[5], CREAM, INK)), 2):
+    for i, (n, title, g, k) in enumerate(((on, t[3], CREAM, INK), ("bar-off", t[4], NIGHT, "#F4EEE5"), (popup, t[5], CREAM, INK)), 2):
         p, y = page(g, k, title)
         if n == "bar-off":
             for j, m in enumerate(("bar-off", "page-on")): put(p, screen(m, 1100, (0, 170, 1206, 1330)), 110, y + 90 + j * 1150)
         else: put(p, screen(n, 1040), 140, y + 110)
         p.convert("RGB").save(out / f"{i}.png")
-build("en-US", ("Read the page.\nSkip the app.", "Before", "After", "Turn it on once,\nthen just read", "The banner goes.\nThe page stays.", "Keep them on\nany site you like", "Hides banners and sheets\nthat ask you to open an app"), "app-on")
-build("tr", ("Sayfayı okuyun.\nUygulama kalsın.", "Önce", "Sonra", "Bir kez açın,\nsonra okuyun", "Banner gider.\nSayfa kalır.", "İstediğiniz sitede\nkapatın", "Uygulamaya çağıran banner\nve pencereleri gizler"), "app-on-tr")
+build("en-US", ("Read the page.\nSkip the app.", "Before", "After", "Turn it on once,\nthen just read", "The banner goes.\nThe page stays.", "Keep them on\nany site you like", "Hides banners and sheets\nthat ask you to open an app"), "app-on", "popup")
+build("tr", ("Sayfayı okuyun.\nUygulama kalsın.", "Önce", "Sonra", "Bir kez açın,\nsonra okuyun", "Banner gider.\nSayfa kalır.", "İstediğiniz sitede\nkapatın", "Uygulamaya çağıran banner\nve pencereleri gizler"), "app-on-tr", "popup-tr")

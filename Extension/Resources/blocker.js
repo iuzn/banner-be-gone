@@ -32,6 +32,7 @@
   const APP = /\bapps?\b|uygulama|\bappli|aplicaci|aplicativo/;
   // Signing in and paying are never a push, whatever app they name.
   const ACCOUNT = /\b(sign|log) ?(in|up|on)\b|\blogin\b|\bregister\b|\bcreate (an )?account|\bjoin\b|^continue with|\b(apple|google|facebook|passkey|e-?mail|phone number)$|authenticat|verif|\bcode\b|\bbank|wallet|cash app|\bpay\b|payment|checkout|\bbuy\b|\bcart\b|\bbasket\b|giriş|oturum|üye ol|kaydol|kayit ol|hesap|doğrula|banka|cüzdan|öde|satin al|sepet|anmelden|registrieren|bezahlen|connexion|inscri|payer|iniciar|entrar|pagar|accedi|registrati|inloggen|betalen/;
+  const MEMBER = /^((sign|log) ?in|giriş( yap)?|oturum aç)$/;
   // Ways out of a banner; they go with it.
   const AWAY = /^([×✕✖x]|close.*|dismiss.*|hide|cancel|skip|not now|no,? thanks|maybe later|later|(continue|stay|keep reading|continue reading).{0,24}(browser|web|safari|site)|safari|continue|got it|ok|kapat|şimdi değil|vazgeç|daha sonra|hayir.*|tarayici.*|web.{0,4}de devam.*|schließen|nicht jetzt|fermer|pas maintenant|cerrar|ahora no|fechar|agora não|chiudi|non ora|sluiten|niet nu)$/;
   const says = (list, text) => list.some((r) => r.test(text));
@@ -88,16 +89,19 @@
     if (text.length > 420 || /cookie|consent|gdpr|çerez|kvkk/.test(text)) return true;
     const low = el.getBoundingClientRect().height < innerHeight * 0.25;
     const bar = low && (el.matches('header, [role="banner"]') || el.querySelector('header, [role="banner"]') || el.closest('header, [role="banner"], nav'));
-    let others = 0, silent = 0;
+    let others = 0, silent = 0, exits = 0, members = 0;
     for (const control of el.querySelectorAll('a[href], button, [role="button"], summary')) {
       if (push(control)) continue;
       const name = label(control);
+      if (AWAY.test(name)) { exits++; continue; }
+      if (!low && MEMBER.test(name) && control.matches("a")) { members++; continue; }
       if (ACCOUNT.test(name)) return true;
-      if (AWAY.test(name)) continue;
       if (name || control.matches('a[href]:not([href^="#"], [href^="javascript"])')) others++; else silent++;
     }
     // A strip may have one control without a name, its cross. Any other control makes it the site's own bar.
     // A sheet may carry a link or two of small print.
+    // An app sheet may also end with "Already a member? Sign in"; it goes only if it could have been closed anyway.
+    if (members > 1 || (members && !exits && !silent)) return true;
     return low ? others > 0 || silent > (bar ? 0 : 1) : others > 2;
   }
 
