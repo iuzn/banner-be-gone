@@ -1,0 +1,13 @@
+Bir sayfayı okumak için açarsınız, sayfa ise uygulamasını açmanızı ister. Üstte bir şerit, çubukta bir düğme, yazının üzerinde bir pencere. Banner Be Gone, bunları gizleyen bir Safari uzantısıdır.
+
+• Sayfanın üstünde ve altında uygulamaya çağıran bannerlar
+• Sayfayı kaplayıp uygulamada devam etmenizi isteyen pencereler ve arkalarındaki koyu katman
+• Sitenin kendi çubuğundaki “Uygulamada aç” düğmesi; çubuğun kendisi yerinde kalır
+
+Size gereken her şey yerinde durur: çerez bildirimleri, giriş formları, sitenin menüsü ve yazının içindeki bağlantılar.
+
+Safari ayarlarından bir kez açmanız yeterli. Uygulama açık olup olmadığını gösterir, sizi doğru yere götürür ve bir deneme sayfasında çalıştığını görürsünüz. Bir sitede bannerlar kalsın isterseniz, Safari’nin sayfa menüsünden o site için kapatırsınız.
+
+iPhone’unuzda çalışır. Hesap, analiz ve ağ isteği yoktur, açtığınız sayfalarla ilgili hiçbir şey saklanmaz; yalnızca kapattığınız sitelerin adları iPhone’unuzda tutulur.
+
+iOS 26.2 veya sonrası gerekir.

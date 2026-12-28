@@ -1,0 +1,236 @@
+{
+ "sourceLanguage": "en",
+ "version": "1.0",
+ "strings": {
+  "It is on.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Açık."
+     }
+    }
+   }
+  },
+  "Pages open in Safari without banners that push an app.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sayfalar Safari’de uygulama bannerları olmadan açılır."
+     }
+    }
+   }
+  },
+  "It is off.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kapalı."
+     }
+    }
+   }
+  },
+  "Two switches in Settings, and app banners leave your pages.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ayarlar’da iki seçim, sonra uygulama bannerları sayfalarınızdan gider."
+     }
+    }
+   }
+  },
+  "Open Safari settings": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Safari ayarlarını aç"
+     }
+    }
+   }
+  },
+  "Try it on a page": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bir sayfada dene"
+     }
+    }
+   }
+  },
+  "Tap Open Safari settings": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Safari ayarlarını aç’a dokunun"
+     }
+    }
+   }
+  },
+  "Turn on Allow Extension": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uzantıya İzin Ver’i açın"
+     }
+    }
+   }
+  },
+  "Set All Websites to Allow": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tüm Web Siteleri’ni İzin Ver yapın"
+     }
+    }
+   }
+  },
+  "Banners still there?": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Banner hâlâ duruyor mu?"
+     }
+    }
+   }
+  },
+  "In Safari settings, set All Websites to Allow.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Safari ayarlarında Tüm Web Siteleri’ni İzin Ver yapın."
+     }
+    }
+   }
+  },
+  "Want them on one site?": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bir sitede kalsın mı?"
+     }
+    }
+   }
+  },
+  "In Safari, tap the button beside the address, then Banner Be Gone, and switch it off there.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Safari’de adresin yanındaki düğmeye, sonra Banner Be Gone’a dokunun ve orada kapatın."
+     }
+    }
+   }
+  },
+  "What you read stays with you": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okuduklarınız sizde kalır"
+     }
+    }
+   }
+  },
+  "It works on your iPhone and sends nothing anywhere.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iPhone’unuzda çalışır, hiçbir yere bir şey göndermez."
+     }
+    }
+   }
+  },
+  "Privacy": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gizlilik"
+     }
+    }
+   }
+  },
+  "Support": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Destek"
+     }
+    }
+   }
+  },
+  "More": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diğer"
+     }
+    }
+   }
+  },
+  "Settings did not open": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ayarlar açılmadı"
+     }
+    }
+   }
+  },
+  "Open Settings, then Apps, Safari, Extensions, Banner Be Gone.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ayarlar’ı açın, sonra Uygulamalar, Safari, Uzantılar, Banner Be Gone."
+     }
+    }
+   }
+  },
+  "OK": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tamam"
+     }
+    }
+   }
+  },
+  "OPEN": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "AÇ"
+     }
+    }
+   }
+  },
+  "Or Settings, Apps, Safari, Extensions.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya da Ayarlar, Uygulamalar, Safari, Uzantılar."
+     }
+    }
+   }
+  }
+ }
+}

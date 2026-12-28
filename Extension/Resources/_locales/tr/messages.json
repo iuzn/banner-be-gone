@@ -1,0 +1,10 @@
+{
+  "name": { "message": "Banner Be Gone" },
+  "description": { "message": "Sayfayı uygulamada açmanızı isteyen banner ve pencereleri gizler." },
+  "hide": { "message": "Bu sitede bannerları gizle" },
+  "none": { "message": "Bu sayfada gizlenecek banner yok" },
+  "one": { "message": "Bu sayfada 1 banner gizlendi" },
+  "many": { "message": "Bu sayfada $COUNT$ banner gizlendi", "placeholders": { "count": { "content": "$1" } } },
+  "off": { "message": "Bu sitede kapalı" },
+  "away": { "message": "Bir web sayfası açın ya da bu site için izin verin, sonra buraya yeniden bakın." }
+}
