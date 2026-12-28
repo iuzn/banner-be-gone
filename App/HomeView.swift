@@ -7,7 +7,9 @@ struct HomeView: View {
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.openURL) private var openURL
-    @State private var isOn = false
+    /// Nothing is said until Safari has answered.
+    @State private var state: Bool?
+    private var isOn: Bool { state ?? false }
     @State private var settingsFailed = false
 
     var body: some View {
@@ -25,11 +27,12 @@ struct HomeView: View {
                     Button { openURL(Self.site.appending(path: "privacy")) } label: { Row(symbol: "doc.text", name: "Privacy", detail: nil, leaves: true) }; Hairline()
                     Button { openURL(Self.site.appending(path: "support")) } label: { Row(symbol: "questionmark.circle", name: "Support", detail: nil, leaves: true) }
                 }.buttonStyle(.plain)
-            }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 24)
+            }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 24).opacity(state == nil ? 0 : 1)
         }
         .background(Color(.ground))
-        .safeAreaInset(edge: .bottom) { buttons }
-        .animation(.spring(duration: 0.45), value: isOn)
+        .safeAreaBar(edge: .bottom) { buttons.opacity(state == nil ? 0 : 1) }
+        .scrollEdgeEffectStyle(.soft, for: .bottom)
+        .animation(.spring(duration: 0.45), value: state)
         .task(id: phase) { if phase == .active { await read() } }
         .alert("Settings did not open", isPresented: $settingsFailed) { Button("OK") {} } message: { Text("Open Settings, then Apps, Safari, Extensions, Banner Be Gone.") }
     }
@@ -45,20 +48,21 @@ struct HomeView: View {
     private var onCard: some View {
         Card {
             Row(symbol: "globe", name: "Banners still there?", detail: "In Safari settings, set All Websites to Allow."); Hairline()
-            Row(symbol: "switch.2", name: "Want them on one site?", detail: "In Safari, tap the button beside the address, then Banner Be Gone, and switch it off there.")
+            Row(symbol: "switch.2", name: "Want them on one site?", detail: "In Safari, tap the button beside the address, then Banner Be Gone, and switch it off there."); Hairline()
+            Button { openSettings() } label: { Row(symbol: "gearshape", name: "Open Safari settings", detail: nil, leaves: true) }.buttonStyle(.plain)
         }
     }
 
     private var buttons: some View {
-        VStack(spacing: 10) {
-            if isOn { WideButton(name: "Try it on a page", symbol: "safari", filled: true) { openURL(Self.site.appending(path: "try")) } }
-            WideButton(name: "Open Safari settings", symbol: "gearshape", filled: !isOn) { openSettings() }
+        Group {
+            if isOn { WideButton(name: "Try it on a page", symbol: "safari") { openURL(Self.site.appending(path: "try")) } }
+            else { WideButton(name: "Open Safari settings", symbol: "gearshape") { openSettings() } }
         }.padding(.horizontal, 20).padding(.bottom, 8)
     }
 
     /// Safari tells only whether the extension is switched on, not which sites it may work on.
     private func read() async {
-        isOn = (try? await SFSafariExtensionManager.stateOfExtension(withIdentifier: Self.extensionID))?.isEnabled ?? false
+        state = (try? await SFSafariExtensionManager.stateOfExtension(withIdentifier: Self.extensionID))?.isEnabled ?? false
     }
 
     private func openSettings() {

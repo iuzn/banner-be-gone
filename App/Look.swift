@@ -8,12 +8,11 @@ extension Font {
 
 /// The one button shape of the app: the system's glass, full width.
 struct WideButton: View {
-    let name: LocalizedStringKey, symbol: String, filled: Bool, act: () -> Void
+    let name: LocalizedStringKey, symbol: String, act: () -> Void
     var body: some View {
-        let face = Button(action: act) {
+        Button(action: act) {
             Label(name, systemImage: symbol).font(.text(17, .semibold)).lineLimit(1).minimumScaleFactor(0.75).frame(maxWidth: .infinity, minHeight: 34)
-        }.buttonBorderShape(.capsule).controlSize(.large)
-        if filled { face.buttonStyle(.glassProminent) } else { face.buttonStyle(.glass).foregroundStyle(Color(.ink)) }
+        }.buttonStyle(.glassProminent).buttonBorderShape(.capsule).controlSize(.large)
     }
 }
 
