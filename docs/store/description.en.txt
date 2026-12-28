@@ -1,4 +1,4 @@
-You open a page to read it, and the page asks you to open its app instead. A strip across the top, a button in the bar, a sheet over the article. Banner Be Gone hides them in Safari.
+You open a page to read it, and the page asks you to open its app instead. A strip across the top, a button in the bar, a sheet over the article. Banner Be Gone is a Safari extension that hides them.
 
 • Banners at the top and bottom of a page that push an app
 • Sheets that cover the page and ask you to continue in the app, with the dark layer behind them
@@ -8,6 +8,6 @@ What you need stays where it is: cookie notices, sign-in forms, the site's menu 
 
 Turn it on once in Safari's settings. The app shows whether it is on and takes you to the right place, and a test page lets you see it work. If you want the banners on one site, switch it off there from Safari's page menu.
 
-It works on your iPhone. There is no account, no analytics and no network request, and nothing about the pages you visit is kept.
+It works on your iPhone. There is no account, no analytics and no network request, and nothing about the pages you visit is kept, except the names of the sites where you switch it off, and those stay on your iPhone.
 
 Requires iOS 26.2 or later.
