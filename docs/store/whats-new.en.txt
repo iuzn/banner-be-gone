@@ -1,0 +1,1 @@
+On Instagram, the "Open in the Instagram app" strip at the top of Safari now goes too, even when you have the app installed.

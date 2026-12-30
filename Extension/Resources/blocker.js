@@ -148,6 +148,13 @@
     for (const meta of document.querySelectorAll(META)) meta.remove();
   }
 
+  // With the app installed, iOS itself draws "Open in the Instagram app" over the page, from the site's app links; no tag
+  // or box in the page can be removed for it. Instagram's own app-link file leaves out addresses that end in #weblink.
+  function leaveAppLinks() {
+    if (window !== top || host !== "instagram.com" || location.hash) return;
+    history.replaceState(history.state, "", location.pathname + location.search + "#weblink");
+  }
+
   function scan() {
     timer = 0; last = performance.now();
     if (!on || !document.body) return;
@@ -185,6 +192,7 @@
   }
 
   function start() {
+    leaveAppLinks();
     dropMeta();
     observer = new MutationObserver(() => { dropMeta(); soon(); });
     observer.observe(root, { childList: true, subtree: true });

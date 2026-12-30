@@ -3,10 +3,13 @@ You open a page to read it, and the page asks you to open its app instead. A str
 • Banners at the top and bottom of a page that push an app
 • Sheets that cover the page and ask you to continue in the app, with the dark layer behind them
 • The "Open app" button in a site's own bar, while the bar itself stays
+• On Instagram, also the "Open in the Instagram app" strip that iOS shows when the app is installed
 
 What you need stays where it is: cookie notices, sign-in forms, the site's menu and links inside an article.
 
-Turn it on once in Safari's settings. The app shows whether it is on and takes you to the right place, and a test page lets you see it work. If you want the banners on one site, switch it off there from Safari's page menu.
+On other sites, the strip iOS itself shows for an app you have installed can stay.
+
+Turn it on once in Safari's settings. The app shows whether it is on and takes you to the right place, and a test page lets you see it work. If you want the banners on one site, switch it off there from Safari.
 
 It works on your iPhone. There is no account, no analytics and no network request, and nothing about the pages you visit is kept, except the names of the sites where you switch it off, and those stay on your iPhone.
 
