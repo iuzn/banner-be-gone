@@ -4,6 +4,7 @@
 [hidden] { display: none !important; }
 body { min-width: 300px; padding: 28px 20px 32px; background: var(--ground); color: var(--ink); font: 17px/1.35 -apple-system, sans-serif; }
 h1 { font-size: 26px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; }
+h1, p { max-width: 400px; } /* An iPad shows the popup as wide as its longest line. */
 #count { margin-top: 4px; color: var(--quiet); }
 label { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding: 14px 16px; min-height: 60px; background: var(--card); border-radius: 26px; }
 input { flex: none; accent-color: var(--red); }

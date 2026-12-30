@@ -3,6 +3,8 @@ import SwiftUI
 /// A web page with an app banner nailed to its top. When the extension is on, one nail gives, the banner swings and falls.
 struct PageView: View {
     let clean: Bool
+    /// An iPad has room for a longer page.
+    var tall = false
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var angle = 0.0
     @State private var drop = 0.0
@@ -13,7 +15,7 @@ struct PageView: View {
             banner.rotationEffect(.degrees(angle), anchor: UnitPoint(x: 0.07, y: 0.5)).offset(y: drop).opacity(drop > 0 && still ? 0 : 1)
                 .padding(.horizontal, 14).padding(.top, 14)
         }
-        .frame(height: 250).frame(maxWidth: .infinity)
+        .frame(height: tall ? 340 : 250).frame(maxWidth: .infinity)
         .background(Color(.surface)).clipShape(.rect(cornerRadius: 34))
         .sensoryFeedback(.impact(weight: .medium), trigger: clean) { _, now in now }
         .task(id: clean) { await move() }
@@ -52,9 +54,15 @@ struct PageView: View {
         VStack(alignment: .leading, spacing: 13) {
             Capsule().fill(Color(.ink).opacity(0.8)).frame(width: 190, height: 15)
             Capsule().fill(Color(.ink).opacity(0.8)).frame(width: 128, height: 15).padding(.bottom, 8)
-            ForEach([1.0, 0.94, 0.98, 0.6], id: \.self) { part in
-                Capsule().fill(Color(.line)).frame(height: 9).containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in (width - 92) * part }
+            ForEach(tall ? [1.0, 0.94, 0.98, 0.9, 0.96, 0.92, 0.99, 0.6] : [1.0, 0.94, 0.98, 0.6], id: \.self) { part in
+                Line(part: part).fill(Color(.line)).frame(height: 9)
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 26).padding(.top, 100)
     }
+}
+
+/// A line of text on the page, a part of the page's width long.
+private struct Line: Shape {
+    let part: Double
+    func path(in rect: CGRect) -> Path { Capsule().path(in: CGRect(x: rect.minX, y: rect.minY, width: rect.width * part, height: rect.height)) }
 }

@@ -231,6 +231,26 @@
      }
     }
    }
+  },
+  "It works on your iPad and sends nothing anywhere.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iPad’inizde çalışır, hiçbir yere bir şey göndermez."
+     }
+    }
+   }
+  },
+  "In Safari, tap the extensions button beside the address, then Banner Be Gone, and switch it off there.": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Safari’de adresin yanındaki uzantılar düğmesine, sonra Banner Be Gone’a dokunun ve orada kapatın."
+     }
+    }
+   }
   }
  }
 }

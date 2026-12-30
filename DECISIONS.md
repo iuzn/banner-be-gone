@@ -19,3 +19,9 @@ SFSafariSettings).
 A box is hidden when it floats over the page or lies at its very top, holds a control that pushes an app, and holds
 nothing a person needs: a form, consent, an article, the site's own menu. A lone "Open app" button goes by itself and its
 bar stays. Links to an app inside the text stay.
+
+## D4. iPad, from 1.1 on (2026-12-30)
+The app follows the window: below 700 points it is the iPhone's screen, above it one column of a sensible width, and in a
+window held sideways the page and the button at the left with the cards at the right. On an iPad Safari keeps extensions
+under a button of their own at the right of the address (Apple's iPad User Guide, iPadOS 27), so that line is written anew.
+Settings, Apps, Safari, Extensions is the same path on both.
