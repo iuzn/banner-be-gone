@@ -1,6 +1,6 @@
 # Banner Be Gone
 
-A Safari extension for iPhone and iPad that hides the banners and sheets asking you to open a page in an app.
+A Safari extension for iPhone that hides the banners and sheets asking you to open a page in an app.
 
 - `App/`: the container app (SwiftUI, iOS 26.2 and later). Shows whether the extension is on and opens its settings.
 - `Extension/Resources/`: the extension. `blocker.css` hides banners of known libraries before the page is drawn;

@@ -11,7 +11,7 @@ settings:
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: 9WG2MXABX3
     MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_EMIT_LOC_STRINGS: "YES"
 targets:
   BannerBeGone:
@@ -38,7 +38,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.ibrahimuzun.Banner-Be-Gone
         PRODUCT_NAME: Banner Be Gone
         PRODUCT_MODULE_NAME: BannerBeGone
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
   BannerBeGoneExtension:
@@ -68,4 +68,4 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ibrahimuzun.Banner-Be-Gone.Extension
         PRODUCT_NAME: BannerBeGoneExtension
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"

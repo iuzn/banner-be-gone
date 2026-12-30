@@ -1,15 +1,17 @@
-Banner Be Gone is a Safari web extension for iPhone and iPad. It hides the banners and sheets that websites draw to push their app ("Open in app"). There is no account and nothing to buy.
+Banner Be Gone is a Safari web extension for iPhone. It hides the banners and sheets that websites draw to push their app ("Open in app"). There is no account and nothing to buy.
 
 HOW TO TEST
 1. Open the app. It shows "It is off." Tap Open Safari settings. If Settings opens on its first page, go to Apps, Safari, Extensions, Banner Be Gone.
 2. Turn on Allow Extension. Under Permissions, set All Websites to Allow.
 3. Go back to the app. It now shows "It is on."
 4. Tap Try it on a page. Safari opens https://ibrahimuzun.com/banner-be-gone/try, a page of ours that has a red "Open in app" banner at the top. The banner is gone.
-5. To see the page with its banner: in Safari tap the button beside the address (on iPad, the extensions button beside the address), then Banner Be Gone, and switch off "Hide app banners here". The page reloads with the banner. Switch it on again and it goes.
+5. To see the page with its banner: in Safari tap the button beside the address, then Banner Be Gone, and switch off "Hide app banners here". The page reloads with the banner. Switch it on again and it goes.
 
 WHY IT ASKS FOR ALL WEBSITES
-Any site can show an app banner, and the extension has to look at the page to find it. All of this happens on the device. The extension makes no network request and collects nothing. It stores only the names of the sites where the person switched it off.
+Any site can show an app banner, and the extension has to look at the page to find it. All of this happens on the iPhone. The extension makes no network request and collects nothing. It stores only the names of the sites where the person switched it off.
 
-The extension also removes a page's own apple-itunes-app meta tag, which is part of the page's content. It does not change Safari or any part of Safari's interface.
+The extension also removes a page's own apple-itunes-app meta tag, which is part of the page's content. On instagram.com it adds the fragment #weblink to the page's address. Instagram's own apple-app-site-association file excludes that fragment from its app links, so the page stays a web page. It does this on no other site.
+
+It does not change Safari or any part of Safari's interface.
 
 It does not touch cookie notices, sign-in forms or advertising.

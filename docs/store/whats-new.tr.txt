@@ -1,1 +1,1 @@
-Banner Be Gone artık iPad’de de çalışıyor. Uygulamanın iPad’e özel, dik ve yatay bir düzeni var. Adımlar da iPad’deki Safari’nin uzantılar düğmesini anlatıyor.
+Instagram’da, uygulama yüklü olsa bile Safari’nin üstünde çıkan “Instagram uygulamasında aç” şeridi de artık gizleniyor.

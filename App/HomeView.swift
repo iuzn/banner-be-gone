@@ -64,7 +64,7 @@ struct HomeView: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(isOn ? "It is on." : "It is off.").font(.text(40, .semibold, .largeTitle)).tracking(-1).foregroundStyle(Color(.ink)).contentTransition(.opacity)
-            Text(isOn ? "Pages open in Safari without banners that push an app." : "Two switches in Settings, and app banners leave your pages.")
+            Text(isOn ? "The banners pages use to push an app are hidden in Safari." : "Two switches in Settings, and app banners leave your pages.")
                 .font(.text(18)).foregroundStyle(Color(.quiet)).fixedSize(horizontal: false, vertical: true)
         }.padding(.horizontal, 4).accessibilityElement(children: .combine)
     }

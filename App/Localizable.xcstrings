@@ -12,12 +12,12 @@
     }
    }
   },
-  "Pages open in Safari without banners that push an app.": {
+  "The banners pages use to push an app are hidden in Safari.": {
    "localizations": {
     "tr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sayfalar Safari’de uygulama bannerları olmadan açılır."
+      "value": "Sayfaların uygulamaya çağıran bannerları Safari’de gizlenir."
      }
     }
    }
