@@ -1,0 +1,1 @@
+Banner Be Gone now works on iPad. The app has its own iPad layout, upright and sideways, and its steps name the button that Safari on iPad uses for extensions.

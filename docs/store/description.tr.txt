@@ -6,8 +6,8 @@ Bir sayfayı okumak için açarsınız, sayfa ise uygulamasını açmanızı ist
 
 Size gereken her şey yerinde durur: çerez bildirimleri, giriş formları, sitenin menüsü ve yazının içindeki bağlantılar.
 
-Safari ayarlarından bir kez açmanız yeterli. Uygulama açık olup olmadığını gösterir, sizi doğru yere götürür ve bir deneme sayfasında çalıştığını görürsünüz. Bir sitede bannerlar kalsın isterseniz, Safari’nin sayfa menüsünden o site için kapatırsınız.
+Safari ayarlarından bir kez açmanız yeterli. Uygulama açık olup olmadığını gösterir, sizi doğru yere götürür ve bir deneme sayfasında çalıştığını görürsünüz. Bir sitede bannerlar kalsın isterseniz, Safari’de o site için kapatırsınız.
 
-iPhone’unuzda çalışır. Hesap, analiz ve ağ isteği yoktur, açtığınız sayfalarla ilgili hiçbir şey saklanmaz; yalnızca kapattığınız sitelerin adları iPhone’unuzda tutulur.
+iPhone’unuzda ve iPad’inizde çalışır. Hesap, analiz ve ağ isteği yoktur, açtığınız sayfalarla ilgili hiçbir şey saklanmaz; yalnızca kapattığınız sitelerin adları cihazınızda tutulur.
 
-iOS 26.2 veya sonrası gerekir.
+iOS 26.2, iPadOS 26.2 veya sonrası gerekir.

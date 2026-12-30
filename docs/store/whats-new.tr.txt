@@ -1,0 +1,1 @@
+Banner Be Gone artık iPad’de de çalışıyor. Uygulamanın iPad’e özel, dik ve yatay bir düzeni var. Adımlar da iPad’deki Safari’nin uzantılar düğmesini anlatıyor.

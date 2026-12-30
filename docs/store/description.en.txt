@@ -6,8 +6,8 @@ You open a page to read it, and the page asks you to open its app instead. A str
 
 What you need stays where it is: cookie notices, sign-in forms, the site's menu and links inside an article.
 
-Turn it on once in Safari's settings. The app shows whether it is on and takes you to the right place, and a test page lets you see it work. If you want the banners on one site, switch it off there from Safari's page menu.
+Turn it on once in Safari's settings. The app shows whether it is on and takes you to the right place, and a test page lets you see it work. If you want the banners on one site, switch it off there from Safari.
 
-It works on your iPhone. There is no account, no analytics and no network request, and nothing about the pages you visit is kept, except the names of the sites where you switch it off, and those stay on your iPhone.
+It works on your iPhone and iPad. There is no account, no analytics and no network request, and nothing about the pages you visit is kept, except the names of the sites where you switch it off, and those stay on your device.
 
-Requires iOS 26.2 or later.
+Requires iOS 26.2 or iPadOS 26.2, or later.
